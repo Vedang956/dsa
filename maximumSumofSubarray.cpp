@@ -2,7 +2,7 @@
 #include<climits>
 using namespace std;
 
-int subarraySum1(int *arr, int n){               //brute force approach 
+void subarraySum1(int *arr, int n){               //brute force approach 
     int start;
     int end;
     int i;
@@ -20,8 +20,7 @@ int subarraySum1(int *arr, int n){               //brute force approach
     }
     cout<<"maximum sum of sub-array is : "<<maxSubarr;
 }
-
-int subarraySum2(int *arr, int n){               //optimize approach 
+void subarraySum2(int *arr, int n){               //optimize approach 
     int start;
     int end;
     int maxSubarr = INT_MIN;
@@ -35,7 +34,7 @@ int subarraySum2(int *arr, int n){               //optimize approach
     cout<<"maximum sum of sub-array is : "<<maxSubarr;
 }
 
-int subarraySum3(int *arr,int n){        // Kadane's Algorith : To find maximum sum of a subarray.(Dynamic Programming)
+void subarraySum3(int *arr,int n){        // Kadane's Algorith : To find maximum sum of a subarray.(Dynamic Programming)
     int i;
     int currSum=0;
     int maxSubarr = INT_MIN;
