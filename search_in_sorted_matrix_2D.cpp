@@ -2,7 +2,8 @@
 using namespace std;
 
 //brute force
-void search_in_sortedArray(int mat[][4], int n, int m, int key){
+//O(N*N)
+void search_in_sortedArray1(int mat[][4], int n, int m, int key){
     int i,j ,i_idx,j_idx;
     int count=0;
     for(i=0 ; i<n ; i++){
@@ -14,13 +15,77 @@ void search_in_sortedArray(int mat[][4], int n, int m, int key){
             }
         }
     }
-     if(count!=0){
-                cout<<"element is found at index ["<<i_idx<<"] & ["<<j_idx<<"]";
-            }
-            else{
-                cout<<"Key element is not found";
-            }
+    if(count!=0){
+        cout<<"element is found ";
+    }
+    else{
+        cout<<"Key element is not found";
+    }
 }
+
+//O(N*N)
+int search_in_sortedArray2(int mat[][4], int n, int m, int key){
+    int sc=0, sr=0, ec= m-1;
+    int count = 0;
+    while(sr<n){
+        for(int j=sc ; j<=ec ; j++){
+            if (key==mat[sr][j]){
+                count++;
+            }
+        }
+        sr++;
+    }
+    if(count!=0){
+        cout<<"element is found ";
+    }
+    else{
+        cout<<"Key element is not found";
+    }
+}
+
+//USING BINARY SEARCH APPROACH; O(N*logm)
+void search_in_sortedArray3(int mat[][4], int n, int m, int key){
+    
+    int sr=0, er=n-1, sc=0, ec= m-1;
+    int c=0;
+
+    //for(int i=0; i<=n-1; i++)
+    for(int i=sr; i<=er; i++){
+        // int low = 0; int high = m-1;
+        int low = sc; int high = ec;
+
+        int arr[10000];
+            //for (int j=0 ;j<=m-1 ;j++)
+            for (int j=sc ;j<=ec ;j++){                     //SELECTING SINGLE ROW;
+                arr[j] = mat[i][j];
+            }
+
+        while(low<=high){
+            int mid = (low+high)/2;
+            if (arr[mid]==key){
+                c++;
+            }
+            else if(arr[mid]>key){
+                high= mid-1;
+            }
+            else if(arr[mid]<key){
+                low=mid+1;
+            }
+
+
+            if(c==1){               //IF KEY IS FOUND EXIT WHILE LOOP
+                break;
+            }
+
+        }
+    }
+    if(c==1){
+        cout<< key<<" is found" ;
+    }
+    else
+    cout<<key<<" is not found";
+}
+
 
 int main(){
     int matrix[4][4] = {    {10, 20, 30, 40},
@@ -32,6 +97,6 @@ int main(){
     cout<<"Enter the value of key : ";
     cin>>key;
     cout<<endl;
-    search_in_sortedArray(matrix, n, m, key);
+    search_in_sortedArray3(matrix, n, m, key);
     return 0;
 }
