@@ -13,7 +13,7 @@ void toUpper(char w[], int n){
             w[i] = ('A' + pos);
         }
     }
-    cout<<w<<endl;
+    // cout<<w<<endl;
 }
 
 int main(){
@@ -24,6 +24,6 @@ int main(){
     cout<<"string length : "<<strlen(word)<<endl;
     cout<<"sizeof(word)"<<n<<endl;
     toUpper(word, strlen(word));
-    
+    cout<<word<<endl;
     return 0;
 }
