@@ -4,13 +4,11 @@ using namespace std;
 //brute force
 //O(N*N)
 void search_in_sortedArray1(int mat[][4], int n, int m, int key){
-    int i,j ,i_idx,j_idx;
+    int i,j ;
     int count=0;
     for(i=0 ; i<n ; i++){
-        for(j=0 ; j<n ; j++){ 
+        for(j=0 ; j<m ; j++){ 
             if(mat[i][j] == key){
-                i_idx=i;
-                j_idx=j;
                 count++;
             }
         }
@@ -23,7 +21,7 @@ void search_in_sortedArray1(int mat[][4], int n, int m, int key){
     }
 }
 
-//O(N*N)
+//O(N*M)
 int search_in_sortedArray2(int mat[][4], int n, int m, int key){
     int sc=0, sr=0, ec= m-1;
     int count = 0;
