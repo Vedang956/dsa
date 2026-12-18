@@ -31,7 +31,8 @@ void func2(){
     // make a pointer array to store 'integer pointer - (*matrix))'
     int * *matrix = new int *[rows];
     for (int i=0; i<rows; i++){
-        matrix[i] = new int [cols];
+        // matrix[i] = new int [cols];
+        *( matrix + i ) = new int [cols];       //*( matrix + i ) == matrix[i];
     }
 
     //access
